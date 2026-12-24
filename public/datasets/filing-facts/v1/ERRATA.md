@@ -31,3 +31,13 @@ them.
 | `24398cf27b0c8ece` | FIRST ADVANTAGE CORP | IncomeTaxExpenseBenefit | 2020-01-01 to 2020-01-31 (30 days) |
 | `852ece4f5db586d8` | MEDICINOVA, INC. | NetIncomeLoss | 2014-07-01 to 2014-09-30 (91 days) |
 | `ba16b6d0935251ca` | DESIGNER BRANDS INC. | Revenues | 2018-08-05 to 2018-11-03 (90 days) |
+
+## 2026-12-24: tag-to-statement discrepancy in a restatement row
+
+Restatement row `22d92da49e1f3e70` (Skinovation Pharmaceutical, cash and cash equivalents as of 31 Dec 2012) cites a revised figure from the 10-K filed 28 March 2014. The printed statements in both 10-Ks agree on $115, but the later filed XBRL instance tags `us-gaap:CashAndCashEquivalentsAtCarryingValue` for context `AsOf2012-12-31` at $155 (`decimals="0"`).
+
+- Original 10-K, accession 0001548123-13-000077: $115 for 31 Dec 2012.
+- Later 10-K, accession 0001554795-14-000240: $115 in the 2012 comparative balance sheet and cash-flow statement.
+- Filed XBRL instance in accession 0001554795-14-000240 (`skin-20131231.xml`): $155 for `AsOf2012-12-31`.
+
+The released files are unchanged, so earlier hashes still hold. The answer key remains keyed on the original XBRL value. Treat this row as a tag-to-statement discrepancy when reporting results on financial statement revisions. Report results with and without it if the distinction matters for the score.
